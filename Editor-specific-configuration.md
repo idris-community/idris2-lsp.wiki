@@ -36,3 +36,7 @@ lspconfig.idris2_lsp.setup {
   autostart = true,
 }
 ```
+
+## Visual Studio Code
+
+Refer to: https://github.com/bamboo/idris2-lsp-vscode
