@@ -15,7 +15,7 @@ if not lspconfig.idris2_lsp then
       cmd = {'idris2-lsp'}; -- if not available in PATH, provide the absolute path
       filetypes = {'idris2'};
       on_new_config = function(new_config, new_root_dir)
-        new_config.cmd = {'idris2'}
+        new_config.cmd = {'idris2-lsp'}
         new_config.capabilities['workspace']['semanticTokens'] = {refreshSupport = true}
       end;
       root_dir = function(fname)
