@@ -39,13 +39,13 @@ end
 -- Flag to enable semantic highlightning on start, if false you have to issue a first command manually
 local autostart_semantic_highlightning = true
 lspconfig.idris2_lsp.setup {
-  on_init = custom_init,
+  on_init = custom_init, -- remove this line if you don't have a customized init function
   on_attach = function(client)
     if autostart_semantic_highlightning then
       vim.lsp.buf_request(0, 'textDocument/semanticTokens/full',
         { textDocument = vim.lsp.util.make_text_document_params() }, nil)
     end
-    custom_attach(client)
+    custom_attach(client) -- remove this line if you don't have a customized attach function
   end,
   autostart = true,
   handlers = {
