@@ -35,8 +35,6 @@ if not lspconfig.idris2_lsp then
     };
   }
 end
--- Semantic highlightning support is not yet on the main branch, PR#39 is needed
--- if you are on the main branch, remove the if in on_attach, the handlers and the highlight commands.
 -- Flag to enable semantic highlightning on start, if false you have to issue a first command manually
 local autostart_semantic_highlightning = true
 lspconfig.idris2_lsp.setup {
