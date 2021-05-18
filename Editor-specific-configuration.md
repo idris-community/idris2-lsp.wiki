@@ -89,12 +89,6 @@ vim.cmd [[highlight link LspSemantic_keyword Structure]]  -- Keywords
 
 -- Add the following command to a mapping if you want to send a manual request for semantic highlight
 -- :lua vim.lsp.buf_request(0, 'textDocument/semanticTokens/full', {textDocument = vim.lsp.util.make_text_document_params()}, nil)
-
--- vim.cmd [[highlight LspSemantic_type guifg=#ff9d5c]]     -- Type constructors
--- vim.cmd [[highlight link LspSemantic_function Identifier]] -- Functions names
--- vim.cmd [[highlight link LspSemantic_struct Number]]   -- Data constructors
--- vim.cmd [[highlight LspSemantic_variable guifg=gray]] -- Bound variables
--- vim.cmd [[highlight link LspSemantic_keyword Structure]]  -- Keywords
 EOF
 ```
 
