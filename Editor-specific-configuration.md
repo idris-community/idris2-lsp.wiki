@@ -93,3 +93,30 @@ EOF
 ## Visual Studio Code
 
 Refer to: https://github.com/bamboo/idris2-lsp-vscode
+
+## Doom Emacs
+Add the following code to `~/.doom.d/config.el`:
+
+```elisp
+(use-package! idris-mode
+  :mode ("\\.l?idr\\'" . idris-mode)
+  :config
+
+  (after! lsp-mode
+    (add-to-list 'lsp-language-id-configuration '(idris-mode . "idris2"))
+
+    (lsp-register-client
+     (make-lsp-client
+      :new-connection (lsp-stdio-connection "idris2-lsp")
+      :major-modes '(idris-mode)
+      :server-id 'idris2-lsp))
+    )
+
+  (add-hook 'idris-mode-hook #'lsp!)
+  )
+```
+
+And add this to `~/.doom.d/packages.el`:
+```elisp
+(package! idris-mode :recipe (:host github :repo "idris-hackers/idris-mode"))
+```
