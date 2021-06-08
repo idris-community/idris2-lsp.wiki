@@ -111,6 +111,7 @@ Add the following code to `~/.doom.d/config.el`:
       :major-modes '(idris-mode)
       :server-id 'idris2-lsp))
     )
+    ;; (setq lsp-semantic-tokens-enable t) ;; Optionally enable semantic tokens
 
   (add-hook 'idris-mode-hook #'lsp!)
   )
