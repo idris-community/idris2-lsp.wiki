@@ -81,7 +81,7 @@ lspconfig.idris2_lsp.setup {
 -- Set here your preferred colors for semantic values
 vim.cmd [[highlight link LspSemantic_type Include]]   -- Type constructors
 vim.cmd [[highlight link LspSemantic_function Identifier]] -- Functions names
-vim.cmd [[highlight link LspSemantic_struct Number]]   -- Data constructors
+vim.cmd [[highlight link LspSemantic_enumMember Number]]   -- Data constructors
 vim.cmd [[highlight LspSemantic_variable guifg=gray]] -- Bound variables
 vim.cmd [[highlight link LspSemantic_keyword Structure]]  -- Keywords
 
