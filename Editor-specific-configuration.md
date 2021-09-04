@@ -72,7 +72,10 @@ lspconfig.idris2_lsp.setup {
         local delta_start = data[i + 1]
         prev_start = delta_line == 0 and prev_start + delta_start or delta_start
         local token_type = token_types[data[i + 3] + 1]
-        vim.api.nvim_buf_add_highlight(bufnr, ns, 'LspSemantic_' .. token_type, prev_line, prev_start, prev_start + data[i + 2])
+        local line = vim.api.nvim_buf_get_lines(bufnr, prev_line, prev_line + 1, false)[1]
+        local byte_start = vim.str_byteindex(line, prev_start)
+        local byte_end = vim.str_byteindex(line, prev_start + data[i + 2])
+        vim.api.nvim_buf_add_highlight(bufnr, ns, 'LspSemantic_' .. token_type, prev_line, byte_start, byte_end)
       end
     end
   },
@@ -84,6 +87,10 @@ vim.cmd [[highlight link LspSemantic_function Identifier]] -- Functions names
 vim.cmd [[highlight link LspSemantic_enumMember Number]]   -- Data constructors
 vim.cmd [[highlight LspSemantic_variable guifg=gray]] -- Bound variables
 vim.cmd [[highlight link LspSemantic_keyword Structure]]  -- Keywords
+vim.cmd [[highlight link LspSemantic_namespace Identifier]] -- Explicit namespaces
+vim.cmd [[highlight link LspSemantic_postulate Define]] -- Postulates
+vim.cmd [[highlight link LspSemantic_module Identifier]] -- Module identifiers
+
 
 -- Add the following command to a mapping if you want to send a manual request for semantic highlight
 -- :lua vim.lsp.buf_request(0, 'textDocument/semanticTokens/full', {textDocument = vim.lsp.util.make_text_document_params()}, nil)
