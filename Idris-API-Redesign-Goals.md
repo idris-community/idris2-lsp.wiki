@@ -1,6 +1,7 @@
 # Idris API Redesign Goals
 - Decouple from REPL/IDE Mode
 - Check as you type
+- Documentation
 - Multithreaded?
 - Process notifications?
 - Streaming results?
