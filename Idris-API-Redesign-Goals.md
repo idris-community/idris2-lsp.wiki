@@ -12,6 +12,9 @@
 ## [Diagnostics](https://microsoft.github.io/language-server-protocol/specification#diagnostic)
 - REPL IDE prints after every file load, but LSP can't access till after after every file is completed
 - Use something similar to [LSP's Diagnostic](https://microsoft.github.io/language-server-protocol/specification#diagnostic) so LSP doesn't have to pattern match on all errors and warnings
+## [Hover](https://microsoft.github.io/language-server-protocol/specification#textDocument_hover)
+- Accept just a location (no name)
+- Return range
 ## [Code Actions](https://microsoft.github.io/language-server-protocol/specification#textDocument_codeAction)
 - Code actions should return a representation of changes to file(s):
   - Something like [LSP's TextDocumentEdit](https://microsoft.github.io/language-server-protocol/specification#textDocumentEdit) for single file edits
