@@ -44,6 +44,9 @@ lspconfig.idris2_lsp.setup {
       vim.lsp.buf_request(0, 'textDocument/semanticTokens/full',
         { textDocument = vim.lsp.util.make_text_document_params() }, nil)
     end
+    -- Example of how to request a single kind of code action with a keymap,
+    -- refer to the table in the README for the appropriate key for each command.
+    vim.cmd [[nnoremap <Leader>cs <Cmd>lua vim.lsp.buf.code_action({diagnostics={},only={"refactor.rewrite.CaseSplit"}})<CR>]]
     --custom_attach(client) -- remove this line if you don't have a customized attach function
   end,
   autostart = true,
