@@ -5,7 +5,7 @@ Requirements, use your favourite package manager (packer.nvim can track the depe
 - https://github.com/nvim-lua/plenary.nvim
 - https://github.com/edwinb/idris2-vim (for syntax only)
 
-Add the following line of codes to your neovim configuration, note that the code is wrapped in `Lua << EOF <code> EOF`. This is the syntax to inline arbitrary Lua code into Vimscript.
+Add the following lines of code to your neovim configuration, note that the code is wrapped in `Lua << EOF <code> EOF`. This is the syntax to inline arbitrary Lua code into Vimscript.
 ```lua
 lua << EOF
 local lspconfig = require('lspconfig')
