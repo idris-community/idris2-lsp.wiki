@@ -2,47 +2,22 @@
 
 Requirements, use your favourite package manager (packer.nvim can track the dependencies automatically):
 - https://github.com/neovim/nvim-lspconfig
-- https://github.com/nvim-lua/plenary.nvim
 - https://github.com/edwinb/idris2-vim (for syntax only)
 
 Add the following lines of code to your neovim configuration, note that the code is wrapped in `Lua << EOF <code> EOF`. This is the syntax to inline arbitrary Lua code into Vimscript.
 ```lua
 lua << EOF
 local lspconfig = require('lspconfig')
-local configs = require('lspconfig/configs')
-if not lspconfig.idris2_lsp then
-  configs.idris2_lsp = {
-    default_config = {
-      cmd = {'idris2-lsp'}; -- if not available in PATH, provide the absolute path
-      filetypes = {'idris2'};
-      on_new_config = function(new_config, new_root_dir)
-        new_config.cmd = {'idris2-lsp'}
-        new_config.capabilities['workspace']['semanticTokens'] = {refreshSupport = true}
-      end;
-      root_dir = function(fname)
-        local scandir = require('plenary.scandir')
-        local find_ipkg_ancestor = function(fname)
-          return lspconfig.util.search_ancestors(fname, function(path)
-            local res = scandir.scan_dir(path, {depth=1; search_pattern='.+%.ipkg'})
-            if not vim.tbl_isempty(res) then
-              return path
-            end
-          end)
-        end
-        return find_ipkg_ancestor(fname) or lspconfig.util.find_git_ancestor(fname) or vim.loop.os_homedir()
-      end;
-      settings = {};
-    };
-  }
-end
 -- Flag to enable semantic highlightning on start, if false you have to issue a first command manually
 local autostart_semantic_highlightning = true
 lspconfig.idris2_lsp.setup {
-  on_init = custom_init,
+  on_new_config = function(new_config, new_root_dir)
+    new_config.capabilities['workspace']['semanticTokens'] = {refreshSupport = true}
+  end,
   on_attach = function(client)
     if autostart_semantic_highlightning then
       vim.lsp.buf_request(0, 'textDocument/semanticTokens/full',
-        { textDocument = vim.lsp.util.make_text_document_params() }, nil)
+        {textDocument = vim.lsp.util.make_text_document_params()}, nil)
     end
     -- Example of how to request a single kind of code action with a keymap,
     -- refer to the table in the README for the appropriate key for each command.
