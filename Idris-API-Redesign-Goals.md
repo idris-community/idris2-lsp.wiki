@@ -30,3 +30,4 @@
 ## [Document Symbols](https://microsoft.github.io/language-server-protocol/specification#textDocument_documentSymbol)
 ## REPL (Custom extension)
 - What would REPL look like with multiple files loaded and check as you type?
+- Reactive notebooks?
