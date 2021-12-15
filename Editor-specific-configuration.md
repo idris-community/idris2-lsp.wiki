@@ -1,5 +1,10 @@
 ## Neovim 0.5 builtin LSP
 
+### With `idris2-nvim` (Suggested)
+The [idris2-nvim](https://github.com/ShinKage/idris2-nvim/) plugin provides a default, but completely customizable, configuration for the LSP server and some Idris2 specific commands and UIs.
+
+### Manual configuration
+
 Requirements, use your favourite package manager (packer.nvim can track the dependencies automatically):
 - https://github.com/neovim/nvim-lspconfig
 - https://github.com/edwinb/idris2-vim (for syntax only)
